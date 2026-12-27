@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aga Reubal portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Dark "test lab": live node network behind, glass panels, cyan/violet signal colours */
+:root{--bg:#070b1a;--panel:rgba(20,28,56,.78);--fg:#edf1ff;--muted:#a9b4d6;--line:rgba(140,160,255,.22);--accent:#4ee6e0;--violet:#a78bfa;--learn:#ffc65c;
+--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{position:fixed;z-index:0;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:.28;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.g1{background:radial-gradient(circle,#4f46e5,transparent 65%);top:-25vmax;left:-20vmax}
+.g2{background:radial-gradient(circle,#0e9aa7,transparent 65%);bottom:-30vmax;right:-20vmax;animation-delay:-8s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:860px;margin:auto;padding-block:48px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,10vw,5rem);letter-spacing:-.03em;background:linear-gradient(90deg,#fff,var(--accent),var(--violet),#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+h2{font-size:1.7rem;margin-bottom:18px}
+h3{font-size:1.1rem}
+p{margin:8px 0;max-width:65ch}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.role{font-family:var(--mono);color:var(--accent);margin:0 0 12px;min-height:1.6em}
+.role::after{content:"▍";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+header{min-height:420px;display:flex;flex-direction:column;justify-content:center;animation:rise .8s ease-out}
+.open{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 16px;margin-bottom:20px;font-size:.9rem}
+.open i{width:9px;height:9px;border-radius:50%;background:#4ade80;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
+@keyframes rise{from{transform:translateY(28px)}to{transform:none}}
+.muted{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+nav a{border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;border-radius:99px;padding:8px 18px;transition:.25s}
+nav a:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(78,230,224,.25)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);margin-top:28px;backdrop-filter:blur(10px)}
+section.in{animation:rise .7s ease-out}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .8rem var(--mono);color:var(--muted)}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:rgba(78,230,224,.09)}
+td:last-child,th:last-child{white-space:nowrap;width:1%}
+.s{font:500 .8rem var(--mono);color:var(--accent)}
+.s.l{color:var(--learn)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+ul{padding-left:20px;margin:8px 0}
+.item+.item{margin-top:18px}
+#projects .item{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(7,11,26,.55);transition:transform .25s,border-color .25s,box-shadow .25s}
+#projects .item:hover{transform:translateY(-5px);border-color:var(--violet);box-shadow:0 14px 36px rgba(99,102,241,.28)}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail span{font-family:var(--mono);overflow-wrap:anywhere;user-select:all}
+summary{cursor:pointer;color:var(--accent);margin-block:8px}
+button{font:600 .9rem var(--body);background:linear-gradient(90deg,var(--accent),var(--violet));color:#070b1a;border:0;border-radius:99px;padding:9px 18px;cursor:pointer;transition:transform .2s}
+button:hover{transform:scale(1.05)}
+.filters button{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.filters button[aria-pressed="true"]{background:var(--accent);color:#070b1a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+<span class="open"><i></i>Open to entry-level QA roles</span>
+<p class="role" id="role">Entry-Level QA / Software Tester</p>
+<h1>Aga Melendres Reubal</h1>
+<p>Computer Science graduate (2026). I have done manual testing, written test cases and reported bugs, and I know the software development and testing life cycles.</p>
+<p class="muted">Naga City, Camarines Sur</p>
+<nav><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+</header>
+<section id="skills">
+<h2>Skills</h2>
+<div class="filters" role="group" aria-label="Filter skills"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="have">What I can do</button><button type="button" aria-pressed="false" data-f="learn">Currently learning</button></div>
+<div class="scroll"><table>
+<thead><tr><th>Skill</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Manual testing of web and software applications</td><td class="s">Practised</td></tr>
+<tr><td>Test case writing</td><td class="s">Practised</td></tr>
+<tr><td>Bug reporting</td><td class="s">Practised</td></tr>
+<tr><td>SDLC and STLC concepts</td><td class="s">Practised</td></tr>
+<tr><td>Data entry, processing and records handling</td><td class="s">Practised</td></tr>
+<tr><td>ETRACS</td><td class="s">Internship</td></tr>
+<tr><td>Excel macro automation</td><td class="s">Trained</td></tr>
+<tr><td>Functional, regression and user acceptance testing</td><td class="s l">Learning</td></tr>
+<tr><td>SQL basics</td><td class="s l">Learning</td></tr>
+<tr><td>Jira and Trello</td><td class="s l">Learning</td></tr>
+</tbody></table></div>
+</section>
+<section id="projects">
+<h2>Testing projects</h2>
+<p class="muted">Manual testing plans for public practice websites. These have not been run yet.</p>
+<div class="item"><h3>Online store: login to checkout</h3>
+<p class="muted"><a href="https://www.saucedemo.com">Sauce Demo</a> · <span class="s l">Planned</span></p>
+<p><a href="https://docs.google.com/spreadsheets/d/1x5mB-GjpE0sfLhkZUDfsim8jpLePVKMVK8GYTapeeEk/view">Open the test case and bug report spreadsheet</a></p>
+<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Log in with a valid demo account</td><td>The product list opens</td><td class="s l">Not run</td></tr><tr><td>Log in with a wrong password</td><td>An error shows and you stay on the login page</td><td class="s l">Not run</td></tr><tr><td>Add two items, then remove one</td><td>The cart count shows 1</td><td class="s l">Not run</td></tr><tr><td>Check out with the postal code left blank</td><td>An error asks for the postal code</td><td class="s l">Not run</td></tr><tr><td>Log in as locked_out_user</td><td>A locked account message shows</td><td class="s l">Not run</td></tr><tr><td>Check products and checkout as problem_user</td><td>Pictures, sorting, cart and form work</td><td class="s l">Not run</td></tr><tr><td>Check loading speed as performance_glitch_user</td><td>The product list opens within 3 seconds</td><td class="s l">Not run</td></tr><tr><td>Complete an order as error_user</td><td>Every button works and the order completes</td><td class="s l">Not run</td></tr><tr><td>Check the page layout as visual_user</td><td>The layout matches standard_user</td><td class="s l">Not run</td></tr><tr><td>Log in with empty fields</td><td>A message asks for the username</td><td class="s l">Not run</td></tr><tr><td>Sort products by price</td><td>Products are listed from cheapest to most expensive</td><td class="s l">Not run</td></tr><tr><td>Complete an order</td><td>An order confirmation shows</td><td class="s l">Not run</td></tr><tr><td>Log out</td><td>The product page needs a new login</td><td class="s l">Not run</td></tr></tbody></table></div></details></div>
+<div class="item"><h3>Shopping website: forms and search</h3>
+<p class="muted"><a href="https://automationexercise.com">Automation Exercise</a> · <span class="s l">Planned</span></p>
+<p><a href="https://docs.google.com/spreadsheets/d/1y8PUNgOM6xbfC8O9tZh-hThxue2EaSf-LL6FiUMSAr4/view">Open the test case and bug report spreadsheet</a></p>
+<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Register with an email that is already used</td><td>A message says the email already exists</td><td class="s l">Not run</td></tr><tr><td>Search for an existing product</td><td>Matching products are listed</td><td class="s l">Not run</td></tr><tr><td>Subscribe with an invalid email</td><td>The form is not accepted</td><td class="s l">Not run</td></tr><tr><td>Add the same product to the cart twice</td><td>The quantity is 2</td><td class="s l">Not run</td></tr><tr><td>Register a new account</td><td>An account created message shows</td><td class="s l">Not run</td></tr><tr><td>Log in with a valid account</td><td>Your name shows as logged in</td><td class="s l">Not run</td></tr><tr><td>Log in with a wrong password</td><td>An error shows</td><td class="s l">Not run</td></tr><tr><td>Log out</td><td>The login page opens</td><td class="s l">Not run</td></tr><tr><td>Send the Contact Us form</td><td>A success message shows</td><td class="s l">Not run</td></tr><tr><td>View product details</td><td>Name, price and availability are shown</td><td class="s l">Not run</td></tr><tr><td>Remove a product from the cart</td><td>The product disappears</td><td class="s l">Not run</td></tr><tr><td>Check out without logging in</td><td>The site asks you to register or log in</td><td class="s l">Not run</td></tr><tr><td>Filter products by category</td><td>Only that category is listed</td><td class="s l">Not run</td></tr></tbody></table></div></details></div>
+<div class="item"><h3>HR system: employee records</h3>
+<p class="muted"><a href="https://opensource-demo.orangehrmlive.com">OrangeHRM demo</a> · <span class="s l">Planned</span></p>
+<p><a href="https://docs.google.com/spreadsheets/d/1ndOfZbHGBFrv6GnguEIsBYmgekq90hPhE1t_prvBWX0/view">Open the test case and bug report spreadsheet</a></p>
+<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Add an employee with the required fields</td><td>The new record is saved</td><td class="s l">Not run</td></tr><tr><td>Save a new employee with no last name</td><td>A required-field message shows</td><td class="s l">Not run</td></tr><tr><td>Search for the employee you added</td><td>The record appears in the results</td><td class="s l">Not run</td></tr><tr><td>Log out, then press the browser Back button</td><td>Protected pages cannot be used</td><td class="s l">Not run</td></tr><tr><td>Log in with a valid account</td><td>The dashboard opens</td><td class="s l">Not run</td></tr><tr><td>Log in with a wrong password</td><td>An error shows</td><td class="s l">Not run</td></tr><tr><td>Log in with empty fields</td><td>Both fields are marked as required</td><td class="s l">Not run</td></tr><tr><td>Reset password with a blank username</td><td>A required-field message shows</td><td class="s l">Not run</td></tr><tr><td>Edit an employee's name</td><td>The new name stays saved</td><td class="s l">Not run</td></tr><tr><td>Search for a name that does not exist</td><td>A clear no-records message shows</td><td class="s l">Not run</td></tr><tr><td>Cancel adding an employee</td><td>The employee is not saved</td><td class="s l">Not run</td></tr><tr><td>Delete the test employee</td><td>The record no longer appears</td><td class="s l">Not run</td></tr><tr><td>Log out</td><td>The login page opens</td><td class="s l">Not run</td></tr></tbody></table></div></details></div>
+</section>
+<section id="experience">
+<h2>Internship experience</h2>
+<h3>Real Property Tax Management and Administration Support Intern</h3>
+<p class="muted">City Treasurer’s Office, Realty Tax Division, Legazpi City<br>February 23 – March 16, 2026</p>
+<ul><li>Entered and processed property tax information in the ETRACS platform.</li><li>Handled records related to land and real property taxation.</li></ul>
+</section>
+<section id="education">
+<h2>Education and training</h2>
+<div class="item"><h3>BS Computer Science, 2022–2026</h3><p class="muted">Tan Ting Bing Memorial Colleges Foundation, Inc., San Isidro, Northern Samar</p></div>
+<div class="item"><h3>Senior High School, IT (Mobile App and Web Development), 2017–2019</h3><p class="muted">STI, Calbayog City, Samar</p></div>
+<div class="item"><h3>Advanced Excel: Macro Automation</h3><p class="muted">GovLearn.PH, July 11, 2026</p></div>
+<div class="item"><h3>Career Service Professional Eligibility</h3><p class="muted">Civil Service Commission, passed August 2026</p></div>
+<div class="item"><h3>Languages</h3><p class="muted">English, Filipino (Tagalog), Waray, Bisaya</p></div>
+</section>
+<section id="contact">
+<h2>Contact</h2>
+<p>I am looking for an entry-level QA role.</p>
+<div class="mail"><span id="em">reubal.aga0607@gmail.com</span><button id="copy" type="button">Copy email</button></div>
+</section>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+var b=this,e=document.getElementById('em');
+function sel(){var r=document.createRange();r.selectNodeContents(e);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Email selected'}
+try{navigator.clipboard.writeText(e.textContent).then(function(){b.textContent='Copied'},sel)}catch(x){sel()}
+});
+</script>
+<script>
+(function(){
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+document.querySelectorAll('#skills tbody tr').forEach(function(r){var l=!!r.querySelector('.l');r.hidden=b.dataset.f==='have'?l:b.dataset.f==='learn'?!l:false});
+})});
+if(still)return;
+var roles=['Entry-Level QA / Software Tester','Manual testing','Test case writing','Bug reporting'],el=document.getElementById('role'),i=0,n=roles[0].length,d=-1,wait=25;
+setInterval(function(){if(wait-->0)return;n+=d;el.textContent=roles[i].slice(0,n)||'\u00a0';if(n<=0){d=1;i=(i+1)%roles.length}else if(d>0&&n>=roles[i].length){d=-1;wait=25}},70);
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('section').forEach(function(x){o.observe(x)})}
+var c=document.getElementById('net'),g=c.getContext('2d'),w,h,p=[],m={x:-999,y:-999};
+function size(){var r=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;c.width=w*r;c.height=h*r;g.setTransform(r,0,0,r,0,0);var k=Math.min(90,Math.round(w*h/13000));p=[];for(var j=0;j<k;j++)p.push({x:Math.random()*w,y:Math.random()*h,a:Math.random()*.5-.25,b:Math.random()*.5-.25})}
+addEventListener('resize',size);addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY});size();
+function line(a,b,max,col){var q=Math.hypot(a.x-b.x,a.y-b.y);if(q<max){g.strokeStyle='rgba('+col+','+(1-q/max)*.5+')';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+(function draw(){g.clearRect(0,0,w,h);p.forEach(function(u,j){u.x=(u.x+u.a+w)%w;u.y=(u.y+u.b+h)%h;g.fillStyle='#8fb4ff';g.beginPath();g.arc(u.x,u.y,1.6,0,7);g.fill();for(var t=j+1;t<p.length;t++)line(u,p[t],120,'130,150,255');line(u,m,180,'78,230,224')});requestAnimationFrame(draw)})();
+})();
+</script>
+</body>
+</html>
