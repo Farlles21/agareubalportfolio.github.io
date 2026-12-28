@@ -61,6 +61,8 @@ button:hover{transform:scale(1.05)}
 .filters button{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .filters button[aria-pressed="true"]{background:var(--accent);color:#070b1a}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+pre{overflow-x:auto;background:#04060f;border:1px solid var(--line);border-radius:10px;padding:14px;font:500 .8rem/1.6 var(--mono);color:#dbe4ff}
+.s.f{color:#ff7b8a}
 </style>
 </head>
 <body>
@@ -73,6 +75,7 @@ button:hover{transform:scale(1.05)}
 <h1>Aga Melendres Reubal</h1>
 <p>Computer Science graduate (2026). I have done manual testing, written test cases and reported bugs, and I know the software development and testing life cycles.</p>
 <p class="muted">Naga City, Camarines Sur</p>
+<p><strong>Interview availability: Thursdays only</strong> (my day off). I currently work as a merchandiser at S&amp;R Naga.</p>
 <nav><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 </header>
 <section id="skills">
@@ -89,25 +92,497 @@ button:hover{transform:scale(1.05)}
 <tr><td>ETRACS</td><td class="s">Internship</td></tr>
 <tr><td>Excel macro automation</td><td class="s">Trained</td></tr>
 <tr><td>Functional, regression and user acceptance testing</td><td class="s l">Learning</td></tr>
+<tr><td>Test automation with Python and Playwright</td><td class="s l">Learning</td></tr>
 <tr><td>SQL basics</td><td class="s l">Learning</td></tr>
 <tr><td>Jira and Trello</td><td class="s l">Learning</td></tr>
 </tbody></table></div>
 </section>
 <section id="projects">
 <h2>Testing projects</h2>
-<p class="muted">Manual testing plans for public practice websites. These have not been run yet.</p>
+<p class="muted">Test plans and automation scripts for public practice websites. Each project shows how many tests have been run.</p>
 <div class="item"><h3>Online store: login to checkout</h3>
-<p class="muted"><a href="https://www.saucedemo.com">Sauce Demo</a> · <span class="s l">Planned</span></p>
+<p class="muted"><a href="https://www.saucedemo.com">Sauce Demo</a> · <span class="s l">Completed: 9 passed, 4 failed</span></p>
 <p><a href="https://docs.google.com/spreadsheets/d/1x5mB-GjpE0sfLhkZUDfsim8jpLePVKMVK8GYTapeeEk/view">Open the test case and bug report spreadsheet</a></p>
-<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Log in with a valid demo account</td><td>The product list opens</td><td class="s l">Not run</td></tr><tr><td>Log in with a wrong password</td><td>An error shows and you stay on the login page</td><td class="s l">Not run</td></tr><tr><td>Add two items, then remove one</td><td>The cart count shows 1</td><td class="s l">Not run</td></tr><tr><td>Check out with the postal code left blank</td><td>An error asks for the postal code</td><td class="s l">Not run</td></tr><tr><td>Log in as locked_out_user</td><td>A locked account message shows</td><td class="s l">Not run</td></tr><tr><td>Check products and checkout as problem_user</td><td>Pictures, sorting, cart and form work</td><td class="s l">Not run</td></tr><tr><td>Check loading speed as performance_glitch_user</td><td>The product list opens within 3 seconds</td><td class="s l">Not run</td></tr><tr><td>Complete an order as error_user</td><td>Every button works and the order completes</td><td class="s l">Not run</td></tr><tr><td>Check the page layout as visual_user</td><td>The layout matches standard_user</td><td class="s l">Not run</td></tr><tr><td>Log in with empty fields</td><td>A message asks for the username</td><td class="s l">Not run</td></tr><tr><td>Sort products by price</td><td>Products are listed from cheapest to most expensive</td><td class="s l">Not run</td></tr><tr><td>Complete an order</td><td>An order confirmation shows</td><td class="s l">Not run</td></tr><tr><td>Log out</td><td>The product page needs a new login</td><td class="s l">Not run</td></tr></tbody></table></div></details></div>
+<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Log in with a valid demo account</td><td>The product list opens</td><td class="s">Pass</td></tr><tr><td>Log in with a wrong password</td><td>An error shows and you stay on the login page</td><td class="s">Pass</td></tr><tr><td>Add two items, then remove one</td><td>The cart count shows 1</td><td class="s">Pass</td></tr><tr><td>Check out with the postal code left blank</td><td>An error asks for the postal code</td><td class="s">Pass</td></tr><tr><td>Log in as locked_out_user</td><td>A locked account message shows</td><td class="s">Pass</td></tr><tr><td>Check products and checkout as problem_user</td><td>Pictures, sorting, cart and form work</td><td class="s f">Fail</td></tr><tr><td>Check loading speed as performance_glitch_user</td><td>The product list opens within 3 seconds</td><td class="s f">Fail</td></tr><tr><td>Complete an order as error_user</td><td>Every button works and the order completes</td><td class="s f">Fail</td></tr><tr><td>Check the page layout as visual_user</td><td>The layout matches standard_user</td><td class="s f">Fail</td></tr><tr><td>Log in with empty fields</td><td>A message asks for the username</td><td class="s">Pass</td></tr><tr><td>Sort products by price</td><td>Products are listed from cheapest to most expensive</td><td class="s">Pass</td></tr><tr><td>Complete an order</td><td>An order confirmation shows</td><td class="s">Pass</td></tr><tr><td>Log out</td><td>The product page needs a new login</td><td class="s">Pass</td></tr></tbody></table></div></details><details><summary>Bug reports (4)</summary><div class="scroll"><table><thead><tr><th>Bug</th><th>Expected</th><th>Actual</th></tr></thead><tbody><tr><td>BUG-01: All products show the same wrong picture<br><span class="muted">problem_user</span></td><td>Each product shows its own picture</td><td>All six show the same 404 image</td></tr><tr><td>BUG-02: Product list loads slowly<br><span class="muted">performance_glitch_user</span></td><td>Opens within 3 seconds (our target)</td><td>Took 5.6 seconds</td></tr><tr><td>BUG-03: Sorting by price does not work<br><span class="muted">error_user</span></td><td>Cheapest product is listed first</td><td>The order stayed unsorted</td></tr><tr><td>BUG-04: Prices differ from the normal account<br><span class="muted">visual_user</span></td><td>Same prices as standard_user</td><td>Different prices are shown</td></tr></tbody></table></div></details></div>
 <div class="item"><h3>Shopping website: forms and search</h3>
-<p class="muted"><a href="https://automationexercise.com">Automation Exercise</a> · <span class="s l">Planned</span></p>
+<p class="muted"><a href="https://automationexercise.com">Automation Exercise</a> · <span class="s l">11 passed, 2 to retest</span></p>
 <p><a href="https://docs.google.com/spreadsheets/d/1y8PUNgOM6xbfC8O9tZh-hThxue2EaSf-LL6FiUMSAr4/view">Open the test case and bug report spreadsheet</a></p>
-<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Register with an email that is already used</td><td>A message says the email already exists</td><td class="s l">Not run</td></tr><tr><td>Search for an existing product</td><td>Matching products are listed</td><td class="s l">Not run</td></tr><tr><td>Subscribe with an invalid email</td><td>The form is not accepted</td><td class="s l">Not run</td></tr><tr><td>Add the same product to the cart twice</td><td>The quantity is 2</td><td class="s l">Not run</td></tr><tr><td>Register a new account</td><td>An account created message shows</td><td class="s l">Not run</td></tr><tr><td>Log in with a valid account</td><td>Your name shows as logged in</td><td class="s l">Not run</td></tr><tr><td>Log in with a wrong password</td><td>An error shows</td><td class="s l">Not run</td></tr><tr><td>Log out</td><td>The login page opens</td><td class="s l">Not run</td></tr><tr><td>Send the Contact Us form</td><td>A success message shows</td><td class="s l">Not run</td></tr><tr><td>View product details</td><td>Name, price and availability are shown</td><td class="s l">Not run</td></tr><tr><td>Remove a product from the cart</td><td>The product disappears</td><td class="s l">Not run</td></tr><tr><td>Check out without logging in</td><td>The site asks you to register or log in</td><td class="s l">Not run</td></tr><tr><td>Filter products by category</td><td>Only that category is listed</td><td class="s l">Not run</td></tr></tbody></table></div></details></div>
+<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Register with an email that is already used</td><td>A message says the email already exists</td><td class="s l">Retest</td></tr><tr><td>Search for an existing product</td><td>Matching products are listed</td><td class="s l">Retest</td></tr><tr><td>Subscribe with an invalid email</td><td>The form is not accepted</td><td class="s">Pass</td></tr><tr><td>Add the same product to the cart twice</td><td>The quantity is 2</td><td class="s">Pass</td></tr><tr><td>Register a new account</td><td>An account created message shows</td><td class="s">Pass</td></tr><tr><td>Log in with a valid account</td><td>Your name shows as logged in</td><td class="s">Pass</td></tr><tr><td>Log in with a wrong password</td><td>An error shows</td><td class="s">Pass</td></tr><tr><td>Log out</td><td>The login page opens</td><td class="s">Pass</td></tr><tr><td>Send the Contact Us form</td><td>A success message shows</td><td class="s">Pass</td></tr><tr><td>View product details</td><td>Name, price and availability are shown</td><td class="s">Pass</td></tr><tr><td>Remove a product from the cart</td><td>The product disappears</td><td class="s">Pass</td></tr><tr><td>Check out without logging in</td><td>The site asks you to register or log in</td><td class="s">Pass</td></tr><tr><td>Filter products by category</td><td>Only that category is listed</td><td class="s">Pass</td></tr></tbody></table></div></details></div>
 <div class="item"><h3>HR system: employee records</h3>
 <p class="muted"><a href="https://opensource-demo.orangehrmlive.com">OrangeHRM demo</a> · <span class="s l">Planned</span></p>
 <p><a href="https://docs.google.com/spreadsheets/d/1ndOfZbHGBFrv6GnguEIsBYmgekq90hPhE1t_prvBWX0/view">Open the test case and bug report spreadsheet</a></p>
 <details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Add an employee with the required fields</td><td>The new record is saved</td><td class="s l">Not run</td></tr><tr><td>Save a new employee with no last name</td><td>A required-field message shows</td><td class="s l">Not run</td></tr><tr><td>Search for the employee you added</td><td>The record appears in the results</td><td class="s l">Not run</td></tr><tr><td>Log out, then press the browser Back button</td><td>Protected pages cannot be used</td><td class="s l">Not run</td></tr><tr><td>Log in with a valid account</td><td>The dashboard opens</td><td class="s l">Not run</td></tr><tr><td>Log in with a wrong password</td><td>An error shows</td><td class="s l">Not run</td></tr><tr><td>Log in with empty fields</td><td>Both fields are marked as required</td><td class="s l">Not run</td></tr><tr><td>Reset password with a blank username</td><td>A required-field message shows</td><td class="s l">Not run</td></tr><tr><td>Edit an employee's name</td><td>The new name stays saved</td><td class="s l">Not run</td></tr><tr><td>Search for a name that does not exist</td><td>A clear no-records message shows</td><td class="s l">Not run</td></tr><tr><td>Cancel adding an employee</td><td>The employee is not saved</td><td class="s l">Not run</td></tr><tr><td>Delete the test employee</td><td>The record no longer appears</td><td class="s l">Not run</td></tr><tr><td>Log out</td><td>The login page opens</td><td class="s l">Not run</td></tr></tbody></table></div></details></div>
+<div class="item"><h3>Test automation practice: Sauce Demo online store</h3>
+<p class="muted">Python and Playwright · <span class="s l">Run on Windows: 9 passed, 4 failed</span></p>
+<p>13 automated tests covering TC-01 to TC-13.</p>
+<details><summary>View the Python code (test_saucedemo.py)</summary><pre><code>"""Sauce Demo practice tests, TC-01 to TC-13.
+Some accounts are built with bugs, so a few of these tests may fail on purpose."""
+import time
+from playwright.sync_api import Page, expect
+
+URL = "https://www.saucedemo.com"
+
+
+def login(page: Page, username="standard_user", password="secret_sauce"):
+    page.goto(URL)
+    page.fill("#user-name", username)
+    page.fill("#password", password)
+    page.click("#login-button")
+
+
+def error(page: Page):
+    return page.locator("[data-test='error']")
+
+
+def product_data(page: Page):
+    expect(page.locator(".inventory_item")).to_have_count(6)
+    return (page.locator(".inventory_item_name").all_inner_texts(),
+            page.locator(".inventory_item_price").all_inner_texts(),
+            [i.get_attribute("src") for i in page.locator(".inventory_item img").all()])
+
+
+def prices(page: Page):
+    return [float(t.strip("$")) for t in page.locator(".inventory_item_price").all_inner_texts()]
+
+
+def sort_low_to_high(page: Page):
+    page.select_option("[data-test='product-sort-container']", "lohi")
+    assert prices(page) == sorted(prices(page)), "Products are not sorted by price"
+
+
+def checkout(page: Page, first="Juan", last="Cruz", postal="4400"):
+    page.click(".shopping_cart_link")
+    page.click("#checkout")
+    page.fill("#first-name", first)
+    page.fill("#last-name", last)
+    page.fill("#postal-code", postal)
+    page.click("#continue")
+
+
+def add_and_remove(page: Page):
+    page.click("#add-to-cart-sauce-labs-backpack")
+    page.click("#add-to-cart-sauce-labs-bike-light")
+    page.click("#remove-sauce-labs-backpack")
+    expect(page.locator(".shopping_cart_badge")).to_have_text("1")
+
+
+def complete_order(page: Page):
+    checkout(page)
+    page.click("#finish")
+    expect(page.locator(".complete-header")).to_contain_text("Thank you")
+
+
+def test_tc01_valid_login(page: Page):
+    login(page)
+    expect(page.locator(".title")).to_have_text("Products")
+
+
+def test_tc02_wrong_password(page: Page):
+    login(page, password="wrongpass")
+    expect(error(page)).to_contain_text("do not match")
+
+
+def test_tc03_add_two_remove_one(page: Page):
+    login(page)
+    add_and_remove(page)
+
+
+def test_tc04_blank_postal_code(page: Page):
+    login(page)
+    page.click("#add-to-cart-sauce-labs-backpack")
+    checkout(page, postal="")
+    expect(error(page)).to_contain_text("Postal Code is required")
+
+
+def test_tc05_locked_out_user(page: Page):
+    login(page, "locked_out_user")
+    expect(error(page)).to_contain_text("locked out")
+
+
+def test_tc06_problem_user(page: Page):
+    login(page, "problem_user")
+    images = product_data(page)[2]
+    assert len(set(images)) == 6, "Products share the same picture"
+    sort_low_to_high(page)
+    add_and_remove(page)
+    complete_order(page)
+
+
+def test_tc07_loading_speed(page: Page):
+    page.goto(URL)
+    page.fill("#user-name", "performance_glitch_user")
+    page.fill("#password", "secret_sauce")
+    start = time.time()
+    page.click("#login-button")
+    expect(page.locator(".title")).to_have_text("Products", timeout=15000)
+    seconds = time.time() - start
+    assert seconds &lt;= 3, f"Product list took {seconds:.1f} seconds"
+
+
+def test_tc08_error_user_order(page: Page):
+    login(page, "error_user")
+    sort_low_to_high(page)
+    add_and_remove(page)
+    complete_order(page)
+
+
+def test_tc09_visual_user(page: Page):
+    login(page)
+    normal = product_data(page)
+    page.context.clear_cookies()
+    login(page, "visual_user")
+    assert product_data(page) == normal, "Names, prices or pictures differ from standard_user"
+
+
+def test_tc10_empty_fields(page: Page):
+    login(page, "", "")
+    expect(error(page)).to_contain_text("Username is required")
+
+
+def test_tc11_sort_by_price(page: Page):
+    login(page)
+    sort_low_to_high(page)
+
+
+def test_tc12_complete_order(page: Page):
+    login(page)
+    page.click("#add-to-cart-sauce-labs-backpack")
+    complete_order(page)
+
+
+def test_tc13_logout(page: Page):
+    login(page)
+    page.click("#react-burger-menu-btn")
+    page.click("#logout_sidebar_link")
+    page.go_back()
+    expect(page.locator(".inventory_item")).to_have_count(0)
+</code></pre></details></div>
+<div class="item"><h3>Test automation practice: Automation Exercise shopping website</h3>
+<p class="muted">Python and Playwright · <span class="s l">Run on Windows: 11 passed, 2 to retest</span></p>
+<p>13 automated tests covering TC-01 to TC-13.</p>
+<details><summary>View the Python code (test_automation_exercise.py)</summary><pre><code>"""Automation Exercise practice tests, TC-01 to TC-13."""
+import re
+import uuid
+import pytest
+from playwright.sync_api import Page, expect
+
+URL = "https://automationexercise.com"
+PASSWORD = "PracticeOnly123"  # test password, not used anywhere else
+
+
+@pytest.fixture(autouse=True)
+def block_ads(page: Page):
+    page.route(re.compile(r"googlesyndication|doubleclick|adservice"), lambda r: r.abort())
+
+
+def new_email():
+    return f"qa_{uuid.uuid4().hex[:10]}@example.com"
+
+
+def start_signup(page: Page, email):
+    page.goto(f"{URL}/login")
+    page.fill("[data-qa='signup-name']", "Test Tester")
+    page.fill("[data-qa='signup-email']", email)
+    page.click("[data-qa='signup-button']")
+
+
+def register(page: Page):
+    email = new_email()
+    start_signup(page, email)
+    page.check("#id_gender1")
+    for field, value in {"password": PASSWORD, "first_name": "Test", "last_name": "Tester",
+                         "address": "Sample Street", "state": "Camarines Sur", "city": "Naga",
+                         "zipcode": "4400", "mobile_number": "09000000000"}.items():
+        page.fill(f"[data-qa='{field}']", value)
+    page.select_option("[data-qa='country']", index=0)
+    page.click("[data-qa='create-account']")
+    expect(page.locator("[data-qa='account-created']")).to_be_visible()
+    page.click("[data-qa='continue-button']")
+    return email
+
+
+def logout(page: Page):
+    page.goto(f"{URL}/logout")
+
+
+def login(page: Page, email, password=PASSWORD):
+    page.goto(f"{URL}/login")
+    page.fill("[data-qa='login-email']", email)
+    page.fill("[data-qa='login-password']", password)
+    page.click("[data-qa='login-button']")
+
+
+def add_first_product(page: Page):
+    page.goto(f"{URL}/products")
+    page.locator(".features_items .productinfo a.add-to-cart").first.click()
+    page.get_by_role("button", name="Continue Shopping").click()
+
+
+def test_tc01_register_existing_email(page: Page):
+    email = register(page)
+    logout(page)
+    start_signup(page, email)
+    expect(page.get_by_text("Email Address already exist!")).to_be_visible()
+
+
+def test_tc02_search_product(page: Page):
+    page.goto(f"{URL}/products")
+    page.fill("#search_product", "Blue Top")
+    page.click("#submit_search")
+    expect(page.locator(".features_items .productinfo p").first).to_contain_text("Blue Top")
+
+
+def test_tc03_subscribe_invalid_email(page: Page):
+    page.goto(URL)
+    page.fill("#susbscribe_email", "testemail")  # the site spells the id this way
+    page.click("#subscribe")
+    assert not page.locator("#susbscribe_email").evaluate("e =&gt; e.checkValidity()")
+
+
+def test_tc04_add_same_product_twice(page: Page):
+    add_first_product(page)
+    add_first_product(page)
+    page.goto(f"{URL}/view_cart")
+    expect(page.locator(".cart_quantity button")).to_have_text("2")
+
+
+def test_tc05_register_new_account(page: Page):
+    register(page)
+    expect(page.get_by_text("Logged in as")).to_be_visible()
+
+
+def test_tc06_valid_login(page: Page):
+    email = register(page)
+    logout(page)
+    login(page, email)
+    expect(page.get_by_text("Logged in as")).to_be_visible()
+
+
+def test_tc07_wrong_password(page: Page):
+    email = register(page)
+    logout(page)
+    login(page, email, "wrongpass")
+    expect(page.get_by_text("Your email or password is incorrect!")).to_be_visible()
+
+
+def test_tc08_logout(page: Page):
+    register(page)
+    page.click("a[href='/logout']")
+    expect(page).to_have_url(re.compile("/login"))
+
+
+def test_tc09_contact_us(page: Page):
+    page.goto(f"{URL}/contact_us")
+    page.wait_for_load_state("load")
+    page.fill("[data-qa='name']", "Test Tester")
+    page.fill("[data-qa='email']", new_email())
+    page.fill("[data-qa='subject']", "Practice test")
+    page.fill("[data-qa='message']", "This is a test message.")
+    page.once("dialog", lambda d: d.accept())
+    page.click("[data-qa='submit-button']")
+    expect(page.locator(".status.alert-success")).to_be_visible()
+
+
+def test_tc10_product_details(page: Page):
+    page.goto(f"{URL}/product_details/1")
+    info = page.locator(".product-information")
+    expect(info.locator("h2")).to_be_visible()
+    expect(info).to_contain_text("Rs.")
+    expect(info).to_contain_text("Availability")
+
+
+def test_tc11_remove_from_cart(page: Page):
+    add_first_product(page)
+    page.goto(f"{URL}/view_cart")
+    page.click(".cart_quantity_delete")
+    expect(page.locator("#empty_cart")).to_be_visible()
+
+
+def test_tc12_checkout_without_login(page: Page):
+    add_first_product(page)
+    page.goto(f"{URL}/view_cart")
+    page.click(".check_out")
+    expect(page.get_by_text("Register / Login account to proceed")).to_be_visible()
+
+
+def test_tc13_filter_by_category(page: Page):
+    page.goto(f"{URL}/products")
+    page.click("a[href='#Women']")
+    page.click("a[href='/category_products/1']")
+    expect(page.locator(".features_items h2.title")).to_contain_text("Women - Dress")
+</code></pre></details></div>
+<div class="item"><h3>Test automation practice: OrangeHRM employee records</h3>
+<p class="muted">Python and Playwright · <span class="s l">Learning, results not recorded yet</span></p>
+<p>13 automated tests covering TC-01 to TC-13.</p>
+<details><summary>View the Python code (test_orangehrm.py)</summary><pre><code>"""OrangeHRM demo practice tests, TC-01 to TC-13.
+The demo is shared by many people, so data can change while the tests run."""
+import re
+import uuid
+from playwright.sync_api import Page, expect
+
+BASE = "https://opensource-demo.orangehrmlive.com/web/index.php"
+expect.set_options(timeout=30000)
+
+
+def submit_login(page: Page, username="Admin", password="admin123"):
+    page.goto(f"{BASE}/auth/login")
+    page.fill("input[name='username']", username)
+    page.fill("input[name='password']", password)
+    page.click("button[type='submit']")
+
+
+def login(page: Page):
+    submit_login(page)
+    expect(page).to_have_url(re.compile("dashboard"))
+
+
+def button(page: Page, name):
+    return page.get_by_role("button", name=name)
+
+
+def wait_for_loader(page: Page):
+    expect(page.locator(".oxd-form-loader")).to_have_count(0)
+
+
+def new_name():
+    return "Qa" + "".join(chr(ord("a") + int(c, 16)) for c in uuid.uuid4().hex[:8])
+
+
+def open_add_employee(page: Page):
+    page.goto(f"{BASE}/pim/addEmployee")
+    wait_for_loader(page)
+    employee_id = page.locator(".oxd-input-group").filter(has_text="Employee Id").locator("input")
+    expect(employee_id).not_to_have_value("")
+    employee_id.fill(str(uuid.uuid4().int)[:8])
+
+
+def add_employee(page: Page):
+    last = new_name()
+    open_add_employee(page)
+    page.fill("input[name='firstName']", "Test")
+    page.fill("input[name='lastName']", last)
+    button(page, "Save").click()
+    expect(page).to_have_url(re.compile("viewPersonalDetails"))
+    wait_for_loader(page)
+    return last
+
+
+def search(page: Page, name):
+    page.goto(f"{BASE}/pim/viewEmployeeList")
+    wait_for_loader(page)
+    page.get_by_placeholder("Type for hints...").first.fill(name)
+    page.wait_for_timeout(2000)  # let the suggestion list finish
+    button(page, "Search").click()
+    page.wait_for_timeout(2000)
+
+
+def row(page: Page, name):
+    return page.locator(".oxd-table-card").filter(has_text=name)
+
+
+def logout(page: Page):
+    page.click(".oxd-userdropdown-tab")
+    page.get_by_role("menuitem", name="Logout").click()
+
+
+def test_tc01_add_employee(page: Page):
+    login(page)
+    add_employee(page)
+
+
+def test_tc02_no_last_name(page: Page):
+    login(page)
+    open_add_employee(page)
+    page.fill("input[name='firstName']", "Test")
+    button(page, "Save").click()
+    expect(page.get_by_text("Required")).to_be_visible()
+
+
+def test_tc03_search_employee(page: Page):
+    login(page)
+    last = add_employee(page)
+    search(page, last)
+    expect(row(page, last)).to_have_count(1)
+
+
+def test_tc04_back_after_logout(page: Page):
+    login(page)
+    page.goto(f"{BASE}/pim/viewEmployeeList")
+    logout(page)
+    expect(page).to_have_url(re.compile("auth/login"))
+    page.go_back()
+    page.reload()
+    expect(page).to_have_url(re.compile("auth/login"))
+
+
+def test_tc05_valid_login(page: Page):
+    login(page)
+
+
+def test_tc06_wrong_password(page: Page):
+    submit_login(page, password="wrongpass")
+    expect(page.get_by_text("Invalid credentials")).to_be_visible()
+
+
+def test_tc07_empty_fields(page: Page):
+    submit_login(page, "", "")
+    expect(page.get_by_text("Required")).to_have_count(2)
+
+
+def test_tc08_forgot_password_blank(page: Page):
+    page.goto(f"{BASE}/auth/login")
+    page.get_by_text("Forgot your password?").click()
+    button(page, "Reset Password").click()
+    expect(page.get_by_text("Required")).to_be_visible()
+
+
+def test_tc09_edit_name(page: Page):
+    login(page)
+    last = add_employee(page)
+    field = page.locator("input[name='lastName']")
+    expect(field).to_have_value(last)
+    changed = last + "edit"
+    field.fill(changed)
+    button(page, "Save").first.click()
+    expect(page.get_by_text("Successfully Updated")).to_be_visible()
+    page.reload()
+    expect(field).to_have_value(changed)
+
+
+def test_tc10_search_missing_name(page: Page):
+    login(page)
+    search(page, new_name())
+    expect(page.locator(".oxd-table-card")).to_have_count(0)
+    expect(page.get_by_text("No Records Found").first).to_be_visible()
+
+
+def test_tc11_cancel_add(page: Page):
+    login(page)
+    last = new_name()
+    open_add_employee(page)
+    page.fill("input[name='firstName']", "Test")
+    page.fill("input[name='lastName']", last)
+    button(page, "Cancel").click()
+    search(page, last)
+    expect(row(page, last)).to_have_count(0)
+
+
+def test_tc12_delete_employee(page: Page):
+    login(page)
+    last = add_employee(page)
+    search(page, last)
+    row(page, last).locator("button:has(i.bi-trash)").click()
+    button(page, "Yes, Delete").click()
+    expect(page.get_by_text("Successfully Deleted")).to_be_visible()
+    search(page, last)
+    expect(row(page, last)).to_have_count(0)
+
+
+def test_tc13_logout(page: Page):
+    login(page)
+    logout(page)
+    expect(page).to_have_url(re.compile("auth/login"))
+</code></pre></details></div>
 </section>
 <section id="experience">
 <h2>Internship experience</h2>
@@ -126,6 +601,8 @@ button:hover{transform:scale(1.05)}
 <section id="contact">
 <h2>Contact</h2>
 <p>I am looking for an entry-level QA role.</p>
+<p><strong>Interview availability: Thursdays only</strong> (my day off). I currently work as a merchandiser at S&amp;R Naga.</p>
+<div class="mail" style="margin-bottom:12px"><span id="ph">+63 995 578 6704</span><button id="copyph" type="button">Copy number</button></div>
 <div class="mail"><span id="em">reubal.aga0607@gmail.com</span><button id="copy" type="button">Copy email</button></div>
 </section>
 </div>
@@ -153,6 +630,36 @@ addEventListener('resize',size);addEventListener('pointermove',function(e){m.x=e
 function line(a,b,max,col){var q=Math.hypot(a.x-b.x,a.y-b.y);if(q<max){g.strokeStyle='rgba('+col+','+(1-q/max)*.5+')';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
 (function draw(){g.clearRect(0,0,w,h);p.forEach(function(u,j){u.x=(u.x+u.a+w)%w;u.y=(u.y+u.b+h)%h;g.fillStyle='#8fb4ff';g.beginPath();g.arc(u.x,u.y,1.6,0,7);g.fill();for(var t=j+1;t<p.length;t++)line(u,p[t],120,'130,150,255');line(u,m,180,'78,230,224')});requestAnimationFrame(draw)})();
 })();
+</script>
+<script>
+/* Reads Status (column F) from each shared Google Sheet when the page loads */
+document.querySelectorAll('#projects .item').forEach(function(item,n){
+var link=item.querySelector('a[href*="/spreadsheets/d/"]');if(!link)return;
+var name='sheet'+n,tag=document.createElement('script');
+window[name]=function(res){
+if(!res.table)return;
+var rows=item.querySelectorAll('tbody tr');
+res.table.rows.forEach(function(r){
+var v=function(c){return r.c[c]&&r.c[c].v!=null?String(r.c[c].v):''};
+var m=/^TC-(\d+)$/.exec(v(0).trim());if(!m||!rows[m[1]-1])return;
+var t=v(5).trim().toLowerCase(),cell=rows[m[1]-1].lastElementChild;
+cell.textContent=t.indexOf('pass')===0?'Pass':t.indexOf('fail')===0?'Fail':t.indexOf('retest')===0?'Retest':'Not run';
+cell.className=cell.textContent==='Pass'?'s':cell.textContent==='Fail'?'s f':'s l';
+});
+var run=item.querySelectorAll('tbody td.s:not(.l)').length,label=item.querySelector('p.muted .s');
+var again=[].filter.call(rows,function(x){return x.lastElementChild.textContent==='Retest'}).length;
+label.textContent=again?run+' run, '+again+' to retest':!run?'Planned':run===rows.length?'Completed':'In progress: '+run+' of '+rows.length+' run';
+};
+tag.src='https://docs.google.com/spreadsheets/d/'+link.href.split('/d/')[1].split('/')[0]+'/gviz/tq?headers=0&tqx=out:json;responseHandler:'+name;
+document.body.appendChild(tag);
+});
+</script>
+<script>
+document.getElementById('copyph').addEventListener('click',function(){
+var b=this,e=document.getElementById('ph');
+function sel(){var r=document.createRange();r.selectNodeContents(e);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Number selected'}
+try{navigator.clipboard.writeText(e.textContent.replace(/ /g,'')).then(function(){b.textContent='Copied'},sel)}catch(x){sel()}
+});
 </script>
 </body>
 </html>
