@@ -109,9 +109,9 @@ pre{overflow-x:auto;background:#04060f;border:1px solid var(--line);border-radiu
 <p><a href="https://docs.google.com/spreadsheets/d/1y8PUNgOM6xbfC8O9tZh-hThxue2EaSf-LL6FiUMSAr4/view">Open the test case and bug report spreadsheet</a></p>
 <details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Register with an email that is already used</td><td>A message says the email already exists</td><td class="s l">Retest</td></tr><tr><td>Search for an existing product</td><td>Matching products are listed</td><td class="s l">Retest</td></tr><tr><td>Subscribe with an invalid email</td><td>The form is not accepted</td><td class="s">Pass</td></tr><tr><td>Add the same product to the cart twice</td><td>The quantity is 2</td><td class="s">Pass</td></tr><tr><td>Register a new account</td><td>An account created message shows</td><td class="s">Pass</td></tr><tr><td>Log in with a valid account</td><td>Your name shows as logged in</td><td class="s">Pass</td></tr><tr><td>Log in with a wrong password</td><td>An error shows</td><td class="s">Pass</td></tr><tr><td>Log out</td><td>The login page opens</td><td class="s">Pass</td></tr><tr><td>Send the Contact Us form</td><td>A success message shows</td><td class="s">Pass</td></tr><tr><td>View product details</td><td>Name, price and availability are shown</td><td class="s">Pass</td></tr><tr><td>Remove a product from the cart</td><td>The product disappears</td><td class="s">Pass</td></tr><tr><td>Check out without logging in</td><td>The site asks you to register or log in</td><td class="s">Pass</td></tr><tr><td>Filter products by category</td><td>Only that category is listed</td><td class="s">Pass</td></tr></tbody></table></div></details></div>
 <div class="item"><h3>HR system: employee records</h3>
-<p class="muted"><a href="https://opensource-demo.orangehrmlive.com">OrangeHRM demo</a> · <span class="s l">Planned</span></p>
+<p class="muted"><a href="https://opensource-demo.orangehrmlive.com">OrangeHRM demo</a> · <span class="s l">9 passed, 4 to retest</span></p>
 <p><a href="https://docs.google.com/spreadsheets/d/1ndOfZbHGBFrv6GnguEIsBYmgekq90hPhE1t_prvBWX0/view">Open the test case and bug report spreadsheet</a></p>
-<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Add an employee with the required fields</td><td>The new record is saved</td><td class="s l">Not run</td></tr><tr><td>Save a new employee with no last name</td><td>A required-field message shows</td><td class="s l">Not run</td></tr><tr><td>Search for the employee you added</td><td>The record appears in the results</td><td class="s l">Not run</td></tr><tr><td>Log out, then press the browser Back button</td><td>Protected pages cannot be used</td><td class="s l">Not run</td></tr><tr><td>Log in with a valid account</td><td>The dashboard opens</td><td class="s l">Not run</td></tr><tr><td>Log in with a wrong password</td><td>An error shows</td><td class="s l">Not run</td></tr><tr><td>Log in with empty fields</td><td>Both fields are marked as required</td><td class="s l">Not run</td></tr><tr><td>Reset password with a blank username</td><td>A required-field message shows</td><td class="s l">Not run</td></tr><tr><td>Edit an employee's name</td><td>The new name stays saved</td><td class="s l">Not run</td></tr><tr><td>Search for a name that does not exist</td><td>A clear no-records message shows</td><td class="s l">Not run</td></tr><tr><td>Cancel adding an employee</td><td>The employee is not saved</td><td class="s l">Not run</td></tr><tr><td>Delete the test employee</td><td>The record no longer appears</td><td class="s l">Not run</td></tr><tr><td>Log out</td><td>The login page opens</td><td class="s l">Not run</td></tr></tbody></table></div></details></div>
+<details><summary>Test cases (13)</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Expected result</th><th>Result</th></tr></thead><tbody><tr><td>Add an employee with the required fields</td><td>The new record is saved</td><td class="s">Pass</td></tr><tr><td>Save a new employee with no last name</td><td>A required-field message shows</td><td class="s">Pass</td></tr><tr><td>Search for the employee you added</td><td>The record appears in the results</td><td class="s l">Retest</td></tr><tr><td>Log out, then press the browser Back button</td><td>Protected pages cannot be used</td><td class="s">Pass</td></tr><tr><td>Log in with a valid account</td><td>The dashboard opens</td><td class="s">Pass</td></tr><tr><td>Log in with a wrong password</td><td>An error shows</td><td class="s">Pass</td></tr><tr><td>Log in with empty fields</td><td>Both fields are marked as required</td><td class="s">Pass</td></tr><tr><td>Reset password with a blank username</td><td>A required-field message shows</td><td class="s">Pass</td></tr><tr><td>Edit an employee's name</td><td>The new name stays saved</td><td class="s">Pass</td></tr><tr><td>Search for a name that does not exist</td><td>A clear no-records message shows</td><td class="s l">Retest</td></tr><tr><td>Cancel adding an employee</td><td>The employee is not saved</td><td class="s l">Retest</td></tr><tr><td>Delete the test employee</td><td>The record no longer appears</td><td class="s l">Retest</td></tr><tr><td>Log out</td><td>The login page opens</td><td class="s">Pass</td></tr></tbody></table></div></details></div>
 <div class="item"><h3>Test automation practice: Sauce Demo online store</h3>
 <p class="muted">Python and Playwright · <span class="s l">Run on Windows: 9 passed, 4 failed</span></p>
 <p>13 automated tests covering TC-01 to TC-13.</p>
@@ -412,7 +412,7 @@ def test_tc13_filter_by_category(page: Page):
     expect(page.locator(".features_items h2.title")).to_contain_text("Women - Dress")
 </code></pre></details></div>
 <div class="item"><h3>Test automation practice: OrangeHRM employee records</h3>
-<p class="muted">Python and Playwright · <span class="s l">Learning, results not recorded yet</span></p>
+<p class="muted">Python and Playwright · <span class="s l">Run on Windows: 9 passed, 4 to retest</span></p>
 <p>13 automated tests covering TC-01 to TC-13.</p>
 <details><summary>View the Python code (test_orangehrm.py)</summary><pre><code>"""OrangeHRM demo practice tests, TC-01 to TC-13.
 The demo is shared by many people, so data can change while the tests run."""
@@ -437,7 +437,8 @@ def login(page: Page):
 
 
 def button(page: Page, name):
-    return page.get_by_role("button", name=name)
+    # Matches "Save" and also "general.save", which the demo shows when labels fail to load
+    return page.get_by_role("button", name=re.compile(name, re.I))
 
 
 def wait_for_loader(page: Page):
@@ -451,7 +452,7 @@ def new_name():
 def open_add_employee(page: Page):
     page.goto(f"{BASE}/pim/addEmployee")
     wait_for_loader(page)
-    employee_id = page.locator(".oxd-input-group").filter(has_text="Employee Id").locator("input")
+    employee_id = page.locator("form input.oxd-input:not([name])").first  # no label text needed
     expect(employee_id).not_to_have_value("")
     employee_id.fill(str(uuid.uuid4().int)[:8])
 
@@ -532,7 +533,7 @@ def test_tc07_empty_fields(page: Page):
 def test_tc08_forgot_password_blank(page: Page):
     page.goto(f"{BASE}/auth/login")
     page.get_by_text("Forgot your password?").click()
-    button(page, "Reset Password").click()
+    button(page, "reset").click()
     expect(page.get_by_text("Required")).to_be_visible()
 
 
@@ -572,7 +573,7 @@ def test_tc12_delete_employee(page: Page):
     last = add_employee(page)
     search(page, last)
     row(page, last).locator("button:has(i.bi-trash)").click()
-    button(page, "Yes, Delete").click()
+    button(page, "delete").click()
     expect(page.get_by_text("Successfully Deleted")).to_be_visible()
     search(page, last)
     expect(row(page, last)).to_have_count(0)
