@@ -657,7 +657,7 @@ var link=item.querySelector('a[href*="/spreadsheets/d/"]');if(!link)return;
 var name='sheet'+n,tag=document.createElement('script');
 window[name]=function(res){
 if(!res.table)return;
-var rows=item.querySelectorAll('tbody tr');
+var tests=item.querySelector('tbody'),rows=tests.querySelectorAll('tr'); /* test table only, not bug reports */
 res.table.rows.forEach(function(r){
 var v=function(c){return r.c[c]&&r.c[c].v!=null?String(r.c[c].v):''};
 var m=/^TC-(\d+)$/.exec(v(0).trim());if(!m||!rows[m[1]-1])return;
@@ -665,7 +665,7 @@ var t=v(5).trim().toLowerCase(),cell=rows[m[1]-1].lastElementChild;
 cell.textContent=t.indexOf('pass')===0?'Pass':t.indexOf('fail')===0?'Fail':t.indexOf('retest')===0?'Retest':'Not run';
 cell.className=cell.textContent==='Pass'?'s':cell.textContent==='Fail'?'s f':'s l';
 });
-var run=item.querySelectorAll('tbody td.s:not(.l)').length,label=item.querySelector('p.muted .s');
+var run=tests.querySelectorAll('td.s:not(.l)').length,label=item.querySelector('p.muted .s');
 var again=[].filter.call(rows,function(x){return x.lastElementChild.textContent==='Retest'}).length;
 label.textContent=again?run+' run, '+again+' to retest':!run?'Planned':run===rows.length?'Completed':'In progress: '+run+' of '+rows.length+' run';
 };
