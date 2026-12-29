@@ -35,6 +35,14 @@ python -m playwright install chromium
 
 ### 4. Run the tests
 
+First go to the folder that holds the test files. Command Prompt does not find them from anywhere else.
+
+```
+cd path\to\the\folder
+```
+
+For example, `cd %USERPROFILE%\Desktop\automation`. Then run:
+
 ```
 python -m pytest test_saucedemo.py -v
 python -m pytest test_automation_exercise.py -v
