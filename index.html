@@ -66,6 +66,8 @@ button:hover{box-shadow:3px 3px 0 var(--hi)}
 .filters button{background:transparent;color:var(--ink)}
 .filters button[aria-pressed="true"]{background:var(--hi)}
 pre{overflow-x:auto;background:var(--ink);border-radius:4px;padding:14px;font:500 .8rem/1.6 var(--mono);color:#e6ecff}
+#qa td:last-child{white-space:normal;width:auto}
+#qa h3{margin-top:18px}
 @media (max-width:640px){.open{float:none;margin:0 0 18px;transform:rotate(-2deg);animation:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -76,9 +78,9 @@ pre{overflow-x:auto;background:var(--ink);border-radius:4px;padding:14px;font:50
 <span class="open"><i></i>Open to entry-level QA roles</span>
 <p class="role"><span>Entry-Level QA / Software Tester</span></p>
 <h1>Aga Melendres Reubal</h1>
-<p>Computer Science graduate (2026). I have done manual testing, written test cases and reported bugs, and I know the software development and testing life cycles.</p>
+<p>Computer Science graduate (2026). I have hands-on practice in manual testing, test cases and bug reporting, plus automated testing with Python and Playwright, and I know the software development and testing life cycles.</p>
 <p class="muted">Naga City, Camarines Sur</p>
-<nav><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<nav><a href="#skills">Skills</a><a href="#thesis">Thesis</a><a href="#projects">Projects</a><a href="#qa">Test report</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 <div class="board"><p id="total">39 test cases across three practice websites</p><div id="runs"></div><p id="readout">Point at or tap a square to see the test. ✓ passed, ✕ failed, ? to retest.</p></div>
 </header>
 <section id="skills">
@@ -99,6 +101,12 @@ pre{overflow-x:auto;background:var(--ink);border-radius:4px;padding:14px;font:50
 <tr><td>SQL basics</td><td class="s l">Learning</td></tr>
 <tr><td>Jira and Trello</td><td class="s l">Learning</td></tr>
 </tbody></table></div>
+</section>
+<section id="thesis">
+<h2>Thesis project</h2>
+<h3>Northern Samar Delicacies Recommendation System</h3>
+<p class="muted">Web-based recommendation system using content-based filtering · Team of four · January 2026</p>
+<ul><li>Worked on coding, database, testing, interviews and documentation.</li><li>Built with PHP and MySQL. It recommends delicacies based on a user's preferred features, with an admin page to add, edit and delete items.</li><li>Evaluated by 6 respondents using ISO/IEC 25010 criteria, with item ratings from 4.00 to 4.83 out of 5.</li></ul>
 </section>
 <section id="projects">
 <h2>Testing projects</h2>
@@ -588,6 +596,38 @@ def test_tc13_logout(page: Page):
     expect(page).to_have_url(re.compile("auth/login"))
 </code></pre></details></div>
 </section>
+<section id="qa">
+<h2>Test plan and test report</h2>
+<p class="muted">For the three practice projects above, based on the run of December 28, 2026.</p>
+<details><summary>Test plan</summary>
+<h3>Objective</h3><p>Check that the main user tasks work on three public practice websites, and record any problems clearly.</p>
+<h3>In scope</h3><ul><li>Sauce Demo: login, cart, checkout, sorting, logout and the special test accounts</li><li>Automation Exercise: registration, login, search, cart, contact form and categories</li><li>OrangeHRM demo: login, adding, searching, editing and deleting employees, logout</li></ul>
+<h3>Out of scope</h3><p>Load testing, security testing, API testing, mobile devices and browsers other than Chromium. The only speed check is one page-load test on Sauce Demo.</p>
+<h3>Approach</h3><p>13 functional test cases per website, including valid and invalid input, run as automated tests in Python with pytest and Playwright.</p>
+<h3>Environment</h3><p>Windows, Python 3.15.3, pytest 9.2.0, pytest-playwright, Chromium.</p>
+<h3>Test data</h3><p>Published demo accounts and made-up details only.</p>
+<h3>Result rules</h3><ul><li><b>Pass:</b> the actual result matches what the test checks for.</li><li><b>Fail:</b> the website behaves differently from the expected result.</li><li><b>Retest:</b> the test could not finish, for example because the connection timed out. This is not counted as a bug.</li></ul>
+<h3>Risks</h3><p>These are shared public websites, so speed and data can change between runs.</p>
+</details>
+<details><summary>Test report</summary>
+<div class="scroll"><table><thead><tr><th>Website</th><th>Run</th><th>Passed</th><th>Failed</th><th>Retest</th></tr></thead><tbody>
+<tr><td>Sauce Demo</td><td>13</td><td>9</td><td>4</td><td>0</td></tr>
+<tr><td>Automation Exercise</td><td>13</td><td>13</td><td>0</td><td>0</td></tr>
+<tr><td>OrangeHRM demo</td><td>13</td><td>11</td><td>0</td><td>2</td></tr>
+<tr><td><b>Total</b></td><td><b>39</b></td><td><b>33</b></td><td><b>4</b></td><td><b>2</b></td></tr>
+</tbody></table></div>
+<h3>Bugs found on Sauce Demo test accounts</h3>
+<div class="scroll"><table><thead><tr><th>Bug</th><th>Test</th><th>Severity</th><th>Problem</th></tr></thead><tbody>
+<tr><td>BUG-01</td><td>TC-06</td><td>Medium</td><td>All products show the same wrong picture</td></tr>
+<tr><td>BUG-02</td><td>TC-07</td><td>Low</td><td>Product list takes longer than the 3-second target</td></tr>
+<tr><td>BUG-03</td><td>TC-08</td><td>Medium</td><td>Sorting by price does not work</td></tr>
+<tr><td>BUG-04</td><td>TC-09</td><td>High</td><td>Prices differ from the normal account</td></tr>
+</tbody></table></div>
+<h3>Not completed</h3><p>OrangeHRM TC-06 and TC-08 hit a connection timeout and need a retest. Both passed in earlier runs.</p>
+<h3>Limits of this run</h3><p>Sauce Demo TC-06 and TC-08 stopped at their first failed check, so their later steps were not tested.</p>
+<h3>Recommendation</h3><p>If Sauce Demo were a real store, I would fix BUG-04 before release, because customers could see wrong prices. BUG-01 and BUG-03 should be fixed next.</p>
+</details>
+</section>
 <section id="experience">
 <h2>Internship experience</h2>
 <h3>Real Property Tax Management and Administration Support Intern</h3>
@@ -599,12 +639,14 @@ def test_tc13_logout(page: Page):
 <div class="item"><h3>BS Computer Science, 2022–2026</h3><p class="muted">Tan Ting Bing Memorial Colleges Foundation, Inc., San Isidro, Northern Samar</p></div>
 <div class="item"><h3>Senior High School, IT (Mobile App and Web Development), 2017–2019</h3><p class="muted">STI, Calbayog City, Samar</p></div>
 <div class="item"><h3>Advanced Excel: Macro Automation</h3><p class="muted">GovLearn.PH, July 11, 2026</p></div>
-<div class="item"><h3>Career Service Professional Eligibility</h3><p class="muted">Civil Service Commission, passed August 2026</p></div>
+<div class="item"><h3>Career Service Professional Eligibility</h3><p class="muted">Civil Service Commission, passed August 2026 · <a href="https://exam.csc.gov.ph/detail_examinee?id=527299">Verify</a></p></div>
+<div class="item"><h3>Work Prioritization and Delegation for Administrative Officers</h3><p class="muted">GovLearn.PH, 3-hour webinar, June 30, 2026</p></div>
 <div class="item"><h3>Languages</h3><p class="muted">English, Filipino (Tagalog), Waray, Bisaya</p></div>
 </section>
 <section id="contact">
 <h2>Contact</h2>
 <p>I am looking for an entry-level QA role.</p>
+<p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/aga-reubal-443baa400">linkedin.com/in/aga-reubal-443baa400</a></p>
 <p><strong>Best day for interviews:</strong> Thursday</p>
 <div class="mail" style="margin-bottom:12px"><span id="ph">+63 995 578 6704</span><button id="copyph" type="button">Copy number</button></div>
 <div class="mail"><span id="em">reubal.aga0607@gmail.com</span><button id="copy" type="button">Copy email</button></div>
